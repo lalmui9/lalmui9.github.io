@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>准点影院_准点影院官方网站_在线观影与影迷社区平台</title>
+<meta name="description" content="准点影院官方网站，专注高清正版影视内容与影迷创作者社区，提供原创短片、观影攻略与观影日历，深耕在线观影垂直领域。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffcc4d' stroke-width='3'/%3E%3Cpath d='M28 23l14 9-14 9z' fill='%23ffcc4d'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0f14;
+  --bg2:#10161d;
+  --panel:#151d26;
+  --panel2:#1a242f;
+  --line:#25313d;
+  --text:#e8eef4;
+  --muted:#93a3b3;
+  --accent:#ffcc4d;
+  --accent2:#4dd0e1;
+  --accent3:#ff6b7a;
+  --radius:14px;
+  --stickyH:104px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--stickyH)}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #1b2b3a 0%, transparent 60%),
+    radial-gradient(900px 500px at 0% 20%, #16222c 0%, transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1180px,94vw);margin:0 auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.18em;color:var(--accent);
+  text-transform:uppercase;font-weight:700;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+h2{font-size:clamp(22px,3vw,32px);letter-spacing:.01em}
+h3{font-size:clamp(17px,2vw,20px)}
+p{margin:0 0 12px}
+.section{padding:64px 0;position:relative}
+.section-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:30px}
+.section-head p{color:var(--muted);margin:8px 0 0;max-width:640px;font-size:14.5px}
+.kw{color:var(--accent);font-weight:600}
+.muted{color:var(--muted)}
+.tag{
+  display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);background:#0f161d;white-space:nowrap;
+}
+.tag.hot{color:#0b0f14;background:var(--accent);border-color:var(--accent);font-weight:700}
+.tag.cy{color:var(--accent2);border-color:#2a4757;background:#0e1a20}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+  padding:11px 22px;font-size:14.5px;font-weight:600;border:1px solid var(--line);
+  background:#131b23;color:var(--text);transition:.22s;
+}
+.btn:hover{transform:translateY(-2px);border-color:#3a4b5c}
+.btn.primary{background:var(--accent);color:#0b0f14;border-color:var(--accent)}
+.btn.primary:hover{background:#ffd96b}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 14px;font-size:13px}
+
+/* ===== 吸顶 ===== */
+.sticky-top{position:sticky;top:0;z-index:60}
+.notice-bar{
+  background:linear-gradient(90deg,#1d2a36,#233648 40%,#1d2a36);
+  border-bottom:1px solid var(--line);
+  font-size:13px;color:#cfe0ee;
+}
+.notice-bar .wrap{display:flex;align-items:center;gap:12px;padding:9px 0;overflow:hidden}
+.notice-dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);flex:0 0 auto;box-shadow:0 0 10px var(--accent3)}
+.notice-track{display:flex;gap:34px;white-space:nowrap;animation:slideNotice 26s linear infinite}
+.notice-track span{opacity:.92}
+@keyframes slideNotice{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header.site-head{
+  background:rgba(11,15,20,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.02em}
+.logo .mark{
+  width:36px;height:36px;border-radius:10px;background:var(--accent);
+  display:grid;place-items:center;color:#0b0f14;font-size:17px;
+}
+.logo small{display:block;font-size:10.5px;letter-spacing:.32em;color:var(--muted);font-weight:500}
+nav.main-nav{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}
+nav.main-nav a{padding:7px 12px;border-radius:9px;font-size:14px;color:#c6d3df;transition:.2s}
+nav.main-nav a:hover{background:#182430;color:var(--accent)}
+.head-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search-box{display:flex;align-items:center;background:#101922;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 16px;transition:.2s}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box input{background:transparent;border:0;outline:none;color:var(--text);width:150px;font-size:13.5px}
+.search-box input::placeholder{color:#6d7f90}
+.search-box button{border:0;background:var(--accent);color:#0b0f14;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
+.burger{display:none;background:#141e28;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-size:16px}
+.search-feedback{font-size:12.5px;color:var(--accent2);margin-top:6px;display:none}
+
+/* ===== 首屏 ===== */
+.hero{padding:56px 0 46px;position:relative;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 40%;height:420px;
+  background:radial-gradient(closest-side,#1f3345,transparent);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:5fr 5fr;gap:44px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,4.6vw,52px);letter-spacing:.01em;margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-lead{font-size:16px;color:#c3d1de;max-width:540px}
+.hero-lead strong{color:var(--accent2);font-weight:600}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 26px}
+.stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px}
+.stat{background:#121a22;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.stat b{display:block;font-size:22px;color:var(--accent);letter-spacing:.02em}
+.stat span{font-size:12.5px;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual .frame{border-radius:20px;overflow:hidden;border:1px solid #2b3a49;box-shadow:0 30px 70px -30px #000;aspect-ratio:16/11}
+.hero-visual .frame img{width:100%;height:100%;object-fit:cover}
+.hero-badge{
+  position:absolute;left:-14px;bottom:18px;background:#101922;border:1px solid #33475a;
+  border-radius:12px;padding:10px 15px;font-size:13px;box-shadow:0 16px 34px -14px #000;
+  display:flex;gap:9px;align-items:center;z-index:2;
+}
+.hero-badge i{width:9px;height:9px;border-radius:50%;background:#5ad07a;display:inline-block;box-shadow:0 0 9px #5ad07a;flex:0 0 auto}
+.hero-badge b{color:var(--accent)}
+
+/* ===== 视频焦点 ===== */
+.focus-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
+.feature-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.25s;
+}
+.feature-card:hover{transform:translateY(-4px);border-color:#3b4f62;box-shadow:0 26px 50px -28px #000}
+.feature-card .cover{aspect-ratio:16/9;overflow:hidden;position:relative}
+.feature-card .cover img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.feature-card:hover .cover img{transform:scale(1.04)}
+.play-dot{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,transparent 40%,rgba(5,9,13,.72));
+}
+.play-dot span{
+  width:62px;height:62px;border-radius:50%;background:rgba(255,204,77,.94);
+  display:grid;place-items:center;color:#0b0f14;font-size:20px;padding-left:4px;
+  box-shadow:0 0 0 9px rgba(255,204,77,.16);
+}
+.feature-card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.feature-card h3{font-size:clamp(18px,2.2vw,22px)}
+.meta-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted)}
+.feature-card p{font-size:14px;color:#a9bac9;margin:0}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.op-btn{
+  border:1px solid var(--line);background:#101922;color:#b9c9d7;border-radius:999px;
+  padding:5px 13px;font-size:12.5px;transition:.2s;display:inline-flex;gap:6px;align-items:center;
+}
+.op-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+.op-btn.liked{color:#0b0f14;background:var(--accent);border-color:var(--accent)}
+.op-btn.saved{color:var(--accent3);border-color:#5a2b33;background:#1d1216}
+.side-list{display:flex;flex-direction:column;gap:14px}
+.mini-card{
+  display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px;
+  transition:.22s;align-items:center;
+}
+.mini-card:hover{border-color:#3b4f62;transform:translateX(3px)}
+.mini-card .thumb{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#0d151c}
+.mini-card .thumb img{width:100%;height:100%;object-fit:cover}
+.mini-card h4{font-size:14.5px;margin:0 0 5px;line-height:1.45}
+.mini-card .meta-line{font-size:11.5px}
+
+/* ===== 关键词解析 ===== */
+.kw-panel{
+  background:linear-gradient(160deg,#121a22,#0e151c 70%);
+  border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3.4vw,42px);
+}
+.kw-panel h3{margin-top:24px;color:var(--accent)}
+.kw-panel h3:first-of-type{margin-top:18px}
+.kw-panel p{font-size:14.8px;color:#b4c4d2}
+.kw-panel .quote{
+  border-left:3px solid var(--accent);padding:10px 18px;margin:18px 0;
+  background:#131d26;border-radius:0 10px 10px 0;color:#cfdae5;font-size:14.5px;
+}
+.kw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.kw-cell{background:#101922;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kw-cell b{color:var(--accent2)}
+
+/* ===== 专题 ===== */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.topic{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
+}
+.topic::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
+.topic .status{font-size:12px;color:#5ad07a;display:flex;gap:6px;align-items:center}
+.topic .status i{width:7px;height:7px;border-radius:50%;background:#5ad07a;display:inline-block}
+.topic ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.topic li{font-size:13.5px;color:#aebfcd;display:flex;gap:9px;align-items:flex-start;border-top:1px dashed #22303c;padding-top:8px}
+.topic li:first-child{border-top:0;padding-top:0}
+.topic li span{color:var(--accent);font-size:12px;flex:0 0 auto;font-weight:700}
+.topic.talk{border-color:#33475a}
+.topic.talk .status i{background:var(--accent2)}
+.topic.talk .status{color:var(--accent2)}
+
+/* ===== 作者 ===== */
+.author-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.author{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;display:flex;flex-direction:column;gap:11px;transition:.22s;
+}
+.author:hover{border-color:#3b4f62;transform:translateY(-3px)}
+.author-top{display:flex;gap:12px;align-items:center}
+.avatar{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  font-weight:800;font-size:19px;flex:0 0 auto;color:#0b0f14;
+}
+.author-top b{font-size:15.5px;display:block}
+.author-top em{font-style:normal;font-size:12px;color:var(--muted)}
+.author .field{font-size:12.5px;color:var(--accent2)}
+.author p{font-size:13.4px;color:#a7b8c7;margin:0}
+.author .nums{display:flex;gap:14px;font-size:12.5px;color:var(--muted);border-top:1px solid #22303c;padding-top:10px}
+.author .nums b{color:var(--text)}
+.link-btn{background:none;border:0;color:var(--accent);font-size:12.5px;padding:0;text-align:left;font-weight:600}
+.link-btn:hover{text-decoration:underline}
+
+/* ===== 列表视频 ===== */
+.vlist{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.vrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid #1d2833;transition:.2s}
+.vrow:last-child{border-bottom:0}
+.vrow:hover{background:#18222c}
+.vrow .idx{font-size:14px;color:var(--accent);font-weight:800}
+.vrow h4{font-size:15px;margin:0 0 4px;line-height:1.5}
+.vrow .sub{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px}
+.vrow .ops{padding:0;margin:0;flex:0 0 auto}
+
+/* ===== 评论 ===== */
+.comment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cmt{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  display:flex;flex-direction:column;gap:9px;
+}
+.cmt .who{display:flex;gap:10px;align-items:center;font-size:13.5px}
+.cmt .who .avatar{width:34px;height:34px;border-radius:50%;font-size:14px}
+.cmt .who em{font-style:normal;color:var(--muted);font-size:11.5px;display:block}
+.cmt p{font-size:13.6px;color:#b1c2d0;margin:0}
+.cmt .rating{color:var(--accent);font-size:12.5px;letter-spacing:.12em}
+.cmt.highlight{border-color:#5a4a1e;background:linear-gradient(150deg,#1d1a10,#141b22)}
+.score-summary{
+  display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:#121a22;border:1px solid var(--line);
+  border-radius:12px;padding:16px 20px;margin-bottom:20px;
+}
+.score-summary .big{font-size:38px;font-weight:800;color:var(--accent);line-height:1}
+.bars{flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px}
+.bar{height:7px;background:#1c2732;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ff9f43)}
+
+/* ===== 动态 / FAQ / 合作 ===== */
+.aux-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.news-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed #22303c}
+.news-item:last-child{border-bottom:0;padding-bottom:0}
+.news-item time{font-size:12px;color:var(--accent2);flex:0 0 74px;letter-spacing:.02em}
+.news-item p{margin:0;font-size:13.6px;color:#b3c3d1}
+details.faq{border-bottom:1px solid #22303c;padding:11px 0}
+details.faq:last-child{border-bottom:0}
+details.faq summary{
+  cursor:pointer;font-size:14.2px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{content:"+";color:var(--accent);font-weight:800;width:14px}
+details.faq[open] summary::before{content:"–"}
+details.faq p{font-size:13.4px;color:#a6b7c6;margin:9px 0 0 24px}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.partner{
+  border:1px solid var(--line);border-radius:11px;padding:15px 12px;text-align:center;
+  font-size:13px;color:#bccddb;background:#101922;transition:.2s;
+}
+.partner:hover{border-color:var(--accent);color:var(--accent)}
+.partner small{display:block;color:#708496;font-size:11px;margin-top:3px}
+
+/* ===== 投稿 CTA ===== */
+.cta-band{
+  border-radius:18px;padding:clamp(24px,3.6vw,40px);
+  background:linear-gradient(120deg,#1c2a37,#12202b 55%,#1a2a20);
+  border:1px solid #2e4254;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;
+}
+.cta-band h3{font-size:clamp(19px,2.4vw,24px);margin-bottom:8px}
+.cta-band p{color:#a9bccb;font-size:14px;margin:0;max-width:640px}
+
+/* ===== 页脚 ===== */
+footer.site-foot{border-top:1px solid var(--line);background:#080c10;padding:48px 0 26px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+.foot-grid h4{font-size:13px;letter-spacing:.14em;color:#8296a8;margin-bottom:12px;text-transform:uppercase}
+.foot-grid a{display:block;font-size:13.5px;color:#a9bac9;padding:4px 0;transition:.2s}
+.foot-grid a:hover{color:var(--accent)}
+.foot-brand p{font-size:13.4px;color:#8fa2b2;max-width:320px}
+.foot-bottom{border-top:1px solid #17212a;margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;font-size:12.5px;color:#6c8092}
+
+/* ===== 回到顶部 / toast / 弹窗 ===== */
+#toTop{
+  position:fixed;right:20px;bottom:24px;z-index:80;width:46px;height:46px;border-radius:50%;
+  border:1px solid #35485a;background:#131d26;color:var(--accent);font-size:18px;
+  display:none;place-items:center;box-shadow:0 12px 30px -12px #000;
+}
+#toTop.show{display:grid}
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;
+  background:#eaf2f9;color:#0b0f14;padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:600;
+  z-index:120;pointer-events:none;transition:.3s;box-shadow:0 14px 34px -12px #000;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(4,8,12,.72);backdrop-filter:blur(5px);
+  z-index:110;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-mask.open{display:flex}
+.modal{
+  background:#121a22;border:1px solid #33475a;border-radius:16px;max-width:520px;width:100%;
+  padding:26px;position:relative;max-height:86vh;overflow:auto;
+}
+.modal h3{margin-bottom:12px}
+.modal .close{position:absolute;right:14px;top:12px;background:none;border:0;color:#8ea3b5;font-size:20px}
+.modal input,.modal textarea,.modal select{
+  width:100%;background:#0d151c;border:1px solid var(--line);border-radius:10px;
+  color:var(--text);padding:10px 12px;font-size:14px;font-family:inherit;margin-bottom:12px;outline:none;
+}
+.modal input:focus,.modal textarea:focus,.modal select:focus{border-color:var(--accent)}
+.modal label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:5px}
+
+/* ===== 响应式 ===== */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .focus-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .comment-grid{grid-template-columns:1fr}
+  .kw-two{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  :root{--stickyH:96px}
+  nav.main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#0d151c;border-bottom:1px solid var(--line);padding:12px 4vw;
+    flex-direction:column;gap:2px;box-shadow:0 20px 40px -20px #000;
+  }
+  nav.main-nav.open{display:flex}
+  .burger{display:block}
+  .head-inner{flex-wrap:wrap;gap:12px}
+  .head-actions{margin-left:auto}
+  .search-box input{width:110px}
+}
+@media (max-width:640px){
+  .section{padding:44px 0}
+  .hero{padding:36px 0}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .mini-card{grid-template-columns:96px minmax(0,1fr)}
+  .vrow{grid-template-columns:26px minmax(0,1fr);gap:12px}
+  .vrow .ops{grid-column:1/-1;padding-top:4px}
+  .foot-grid{grid-template-columns:1fr}
+  .score-summary .big{font-size:30px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-top">
+  <div class="notice-bar">
+    <div class="wrap">
+      <span class="notice-dot" aria-hidden="true"></span>
+      <div class="notice-track">
+        <span>【官方发布】准点影院 2026 冬季片单上线，38 部高清正版影片同步开启限时放映</span>
+        <span>【新增】「城市午夜场」专题第 3 期更新，4 位创作者提交放映手记</span>
+        <span>【比赛】首届准点短片挑战赛报名开启，报名截止 12 月 20 日</span>
+        <span>【更新】观影日历工具支持自定义影厅提醒与片尾彩蛋标记</span>
+        <span>【官方发布】准点影院 2026 冬季片单上线，38 部高清正版影片同步开启限时放映</span>
+        <span>【新增】「城市午夜场」专题第 3 期更新，4 位创作者提交放映手记</span>
+        <span>【比赛】首届准点短片挑战赛报名开启，报名截止 12 月 20 日</span>
+        <span>【更新】观影日历工具支持自定义影厅提醒与片尾彩蛋标记</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="logo" href="#top" aria-label="准点影院官方网站首页">
+        <span class="mark" aria-hidden="true">▶</span>
+        <span>准点影院<small>ONTIME CINEMA</small></span>
+      </a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a href="#focus">焦点放映</a>
+        <a href="#topics">专题企划</a>
+        <a href="#creators">创作者</a>
+        <a href="#reviews">影迷口碑</a>
+        <a href="#news">企业动态</a>
+        <a href="#faq">帮助中心</a>
+      </nav>
+      <div class="head-actions">
+        <form class="search-box" id="searchForm" role="search">
+          <input id="searchInput" type="search" placeholder="搜索影片 / 导演 / 专题" aria-label="站内搜索">
+          <button type="submit">搜索</button>
+        </form>
+        <button class="btn sm primary" data-open="submitModal">投稿</button>
+      </div>
+    </div>
+    <div class="wrap"><div class="search-feedback" id="searchFeedback" role="status"></div></div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">准点影院官方网站 · 企业级视频平台</span>
+        <h1 id="heroTitle">准点影院，让每一次<em>准点开场</em>都值得期待</h1>
+        <p class="hero-lead">
+          作为深耕在线观影垂直领域的品牌，准点影院官方网站以<strong>高清正版</strong>片源与真实影迷社区为核心，
+          为创作者与企业搭建值得信赖的内容生态。我们相信，一次准点开场、一段原创影像，
+          都能成为陪伴观众成长的温暖力量。
+        </p>
+        <p class="hero-lead" style="margin-top:14px">
+          企业自 2019 年持续运营至今，坚持用户至上与匠心选片，累计上线原创短片、行业观察与观影攻略内容，
+          并连续举办影迷放映企划，形成多元包容的社区氛围。
+        </p>
+        <div class="hero-btns">
+          <a class="btn primary" href="#focus">开始观影 ↗</a>
+          <a class="btn ghost" href="#topics">查看专题企划</a>
+          <button class="btn ghost" data-open="submitModal">上传我的作品</button>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>2,860<span style="font-size:14px">+</span></b><span>正版高清片源</span></div>
+          <div class="stat"><b>126<span style="font-size:14px">万</span></b><span>注册影迷用户</span></div>
+          <div class="stat"><b>4.9<span style="font-size:14px">/5</span></b><span>社区口碑评分</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="frame">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23162b40'/%3E%3Cstop offset='1' stop-color='%230a1219'/%3E%3C/linearGradient%3E%3ClinearGradient id='beam' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffcc4d' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23ffcc4d' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='550' fill='url(%23sky)'/%3E%3Ccircle cx='620' cy='110' r='150' fill='%23203a52' opacity='.55'/%3E%3Crect x='70' y='330' width='660' height='12' rx='6' fill='%232b3f52'/%3E%3Crect x='120' y='342' width='560' height='150' fill='%23101a22'/%3E%3Cpath d='M120 342 L680 342 L560 250 L240 250 Z' fill='url(%23beam)' opacity='.32'/%3E%3Crect x='250' y='200' width='300' height='50' rx='8' fill='%23f2f7fb' opacity='.92'/%3E%3Ctext x='400' y='234' font-family='sans-serif' font-size='26' font-weight='bold' text-anchor='middle' fill='%230b0f14'%3EONTIME 20:00%3C/text%3E%3Cg fill='%231f3142'%3E%3Ccircle cx='200' cy='420' r='26'/%3E%3Ccircle cx='300' cy='425' r='28'/%3E%3Ccircle cx='400' cy='418' r='27'/%3E%3Ccircle cx='500' cy='426' r='29'/%3E%3Ccircle cx='600' cy='420' r='25'/%3E%3C/g%3E%3Cg fill='%23ffcc4d' opacity='.75'%3E%3Ccircle cx='200' cy='410' r='9'/%3E%3Ccircle cx='300' cy='414' r='10'/%3E%3Ccircle cx='400' cy='408' r='9'/%3E%3Ccircle cx='500' cy='415' r='10'/%3E%3Ccircle cx='600' cy='410' r='9'/%3E%3C/g%3E%3Crect x='0' y='498' width='800' height='52' fill='%23090e13'/%3E%3Cpath d='M60 120 q40 -30 80 0 t80 0 t80 0' fill='none' stroke='%2343a6b8' stroke-width='2' opacity='.6'/%3E%3C/svg%3E"
+               alt="准点影院官网首屏主视觉：夜间影厅座椅与准点开场时刻牌" width="800" height="550">
+        </div>
+        <div class="hero-badge"><i></i><span>今晚 <b>20:00</b> 准点放映 · 冬季片单首映</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 焦点放映 -->
+  <section class="section" id="focus" aria-labelledby="focusTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">焦点放映</span>
+          <h2 id="focusTitle">准点影院本周焦点：一幅重点大图，带你看懂精品内容</h2>
+          <p>由官方编辑部与社区创作者共同推荐，覆盖日常记录、创作幕后、城市探索与深度测评方向，所有内容均为原创、高清呈现。</p>
+        </div>
+        <a class="btn ghost sm" href="#videoList">查看更多 →</a>
+      </div>
+
+      <div class="focus-grid">
+        <article class="feature-card">
+          <div class="cover">
+            <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232b1d3f'/%3E%3Cstop offset='.6' stop-color='%23431f35'/%3E%3Cstop offset='1' stop-color='%23120e18'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9f9f' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%23ff9f9f' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23g1)'/%3E%3Cg opacity='.9'%3E%3Ccircle cx='200' cy='130' r='90' fill='url(%23g2)'/%3E%3Crect x='330' y='90' width='300' height='250' rx='14' fill='%231a1420' stroke='%236e4a63'/%3E%3Cpath d='M360 300 L360 230 L600 230 L600 300 Z' fill='%23262330'/%3E%3Crect x='360' y='120' width='240' height='100' fill='%23422a3f'/%3E%3Ccircle cx='480' cy='170' r='26' fill='%23ffd7a1'/%3E%3Cpath d='M400 170 q35 -40 70 0' fill='none' stroke='%23ff9b85' stroke-width='3'/%3E%3C/g%3E%3Cg fill='%23ffcc4d'%3E%3Crect x='70' y='330' width='160' height='6' rx='3'/%3E%3Crect x='70' y='350' width='100' height='6' rx='3' opacity='.6'/%3E%3C/g%3E%3Ctext x='70' y='90' font-family='sans-serif' font-size='15' letter-spacing='5' fill='%23ffb3c0'%3EMIDNIGHT SCREENING%3C/text%3E%3C/svg%3E"
+                 alt="准点影院焦点影片《城市午夜场：一个人的放映仪式》封面" width="800" height="450">
+            <div class="play-dot"><span aria-hidden="true">▶</span></div>
+          </div>
+          <div class="body">
+            <div class="meta-line">
+              <span class="tag hot">本周焦点</span>
+              <span class="tag cy">城市探索</span>
+              <span>创作者：夜行灯</span>
+              <span>18:24</span>
+              <span>38.6万次播放</span>
+            </div>
+            <h3>城市午夜场：一个人的放映仪式</h3>
+            <p>准点影院的原创纪录短片，跟随创作者夜行灯走过四座城市的午夜影院，记录关灯前的十分钟、散场后的长街，以及那些把看电影当成生活仪式的人。</p>
+            <div class="ops">
+              <button class="op-btn" data-like>👍 <span>2.4万</span></button>
+              <button class="op-btn" data-save>♡ 收藏</button>
+              <button class="op-btn" data-share>分享</button>
+              <button class="op-btn" data-comment>评论 862</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="side-list">
+          <article class="mini-card">
+            <div class="thumb">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%230d1a24'/%3E%3Ccircle cx='250' cy='50' r='46' fill='%23ffcc4d' opacity='.28'/%3E%3Cpath d='M0 150 Q80 110 160 150 T320 140 V200 H0 Z' fill='%231b3245'/%3E%3Crect x='40' y='70' width='90' height='60' rx='6' fill='%23334f66'/%3E%3Cpath d='M160 70 l60 30 -60 30z' fill='%23ffcc4d'/%3E%3C/svg%3E"
+                   alt="教程视频《三分钟学会影片调色：暖冷对照的基础逻辑》缩略图" width="320" height="200">
+            </div>
+            <div>
+              <h4>三分钟学会影片调色：暖冷对照的基础逻辑</h4>
+              <div class="meta-line"><span>教程干货</span><span>创作者：格栅</span><span>7.2万播放</span></div>
+            </div>
+          </article>
+          <article class="mini-card">
+            <div class="thumb">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%2310140f'/%3E%3Cg stroke='%235c9b6c' stroke-width='2' fill='none' opacity='.8'%3E%3Cpath d='M20 160 q60 -60 120 -20 t160 -90'/%3E%3Cpath d='M20 180 q70 -40 130 -10 t150 -70'/%3E%3C/g%3E%3Crect x='190' y='40' width='80' height='50' rx='8' fill='%232b4a35'/%3E%3Ccircle cx='230' cy='65' r='13' fill='%23d7f0b8'/%3E%3C/svg%3E"
+                   alt="深度测评《家庭投影还是激光电视？六个维度实测对比》缩略图" width="320" height="200">
+            </div>
+            <div>
+              <h4>家庭投影还是激光电视？六个维度实测对比</h4>
+              <div class="meta-line"><span>深度测评</span><span>创作者：像素研究所</span><span>12.8万播放</span></div>
+            </div>
+          </article>
+          <article class="mini-card">
+            <div class="thumb">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%231c1220'/%3E%3Crect x='30' y='110' width='60' height='70' fill='%233a2540'/%3E%3Crect x='110' y='80' width='60' height='100' fill='%234b2c52'/%3E%3Crect x='190' y='120' width='60' height='60' fill='%233a2540'/%3E%3Ccircle cx='220' cy='55' r='30' fill='%23ffb3d1' opacity='.65'/%3E%3Cpath d='M0 190 H320' stroke='%23ff8fb8' stroke-width='2' opacity='.5'/%3E%3C/svg%3E"
+                   alt="人物访谈《剪辑师阿澈：把三十小时的素材剪成三分钟情绪》缩略图" width="320" height="200">
+            </div>
+            <div>
+              <h4>剪辑师阿澈：把三十小时的素材剪成三分钟情绪</h4>
+              <div class="meta-line"><span>人物访谈</span><span>创作者：编辑部</span><span>5.6万播放</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键词解析 -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">品牌解析</span>
+          <h2 id="aboutTitle">准点影院是什么？一篇读懂品牌定位与内容生态</h2>
+          <p>对准点影院官方网站的定位、内容体系与社区运营做具体拆解，帮助你快速判断这里是否适合你的观影与创作习惯。</p>
+        </div>
+      </div>
+
+      <div class="kw-panel">
+        <p>
+          准点影院是一个以「准点开场」为品牌符号的在线观影平台与企业级内容社区。它并不只是把影片搬到网页上播放，
+          而是把「时间」做成产品：每一部片单都标注开场时刻，每一个专题都有明确的更新节奏，每一次放映都配有可回溯的观影手记。
+          对准点影院官方网站来说，品牌的核心承诺很朴素——让观众知道自己几点该坐在屏幕前，也让创作者知道自己的作品会在什么位置被看见。
+        </p>
+        <div class="quote">
+          企业简介：准点影院由一支影视发行与互联网产品背景的团队创办，聚焦高清正版影视与原创短片内容的持续运营，
+          为创作者提供上传、分发、数据分析与社区互动能力，为观众提供按时刻表放映的沉浸式观影体验。平台坚持正版授权与内容审核双轨机制，
+          以专业、品质与值得信赖为长期目标。
+        </div>
+
+        <h3>一、从片单到时刻表：准点影院的品牌逻辑</h3>
+        <p>
+          传统视频平台的默认逻辑是「随时可看」，而准点影院把选择权与仪式感做了重新配比。首页的观影日历会显示今晚的放映时刻，
+          观众可以提前预约，放映结束后进入专属的讨论区。这种设计看似增加了门槛，实际上降低了决策成本：不用再反复滑动推荐列表，
+          只要挑一个合适的时刻。内容团队会在每周三公布下一周的片单，并在每部影片下方标注片源地区、画质规格、字幕版本与适龄提示，
+          这些细节来自长期积累的发行经验，也是准点影院在垂直领域的差异化所在。
+        </p>
+        <p>
+          与此同时，平台并未把仪式感做成排他性的高墙。所有预约场次均可在放映后 72 小时内重看，会员可下载离线版本用于通勤与旅行场景。
+          对于使用投影或大屏设备的用户，官网提供画幅适配与音轨切换说明，减少调试时间。这些看似琐碎的产品决策，构成了品牌口碑的基础：
+          用户真正在意的，是「我能不能顺利看完」。
+        </p>
+
+        <h3>二、原创与正版并行：内容生态如何形成</h3>
+        <p>
+          准点影院的内容由三部分构成：正版授权影片、官方自制专题、社区创作者上传的原创短片。三者比例保持在相对稳定的结构，
+          避免单一来源导致内容趋同。正版部分侧重经典修复与冷门佳作，官方自制侧重城市文化、放映幕后与行业观察，
+          社区上传则覆盖日常记录、教程干货、治愈影像与兴趣同好等题材。平台设有内容生态扶持计划，
+          每月为入选的原创作品提供首页位置、字幕校对与封面设计支持，让个体创作者也能获得接近专业团队的呈现品质。
+        </p>
+        <p>
+          在审核层面，准点影院采用人工初筛与规则校验结合的方式，对版权归属、素材来源与画面合规性逐项确认。
+          原创作者上传时需勾选素材授权声明，涉及音乐与影像素材的，平台会提供可商用清单参考。这一流程虽然比「一键上传」慢一些，
+          但换来的是更稳定的社区氛围与更少的版权纠纷，也符合企业长期运营的基本判断。
+        </p>
+
+        <h3>三、社区：从看片到聊片，再到一起做片</h3>
+        <p>
+          评论区是准点影院社区活力的主要来源。平台把评论分为短评、长评与放映手记三类，短评不超过两百字，适合即时感受；
+          长评支持分段与图片；放映手记则绑定具体场次，只有真正参与过该场放映的用户才能撰写，因此讨论质量相对稳定。
+          不少创作者会从长评里找选题，把观众的真实疑问变成下一支视频的脚本，这种反向流动让内容与社区形成闭环。
+        </p>
+        <p>
+          线下部分，准点影院以城市为单位组织小型放映会与创作沙龙，规模控制在几十人，强调交流而非规模。
+          参与者可以在官网报名，报名成功后获得电子入场凭证与片单资料包。过去一年，这类活动在多个城市持续举办，
+          成为品牌与用户之间最直接的连接方式，也让「准点」从一个时间概念变成一种共同的约定。
+        </p>
+
+        <div class="kw-two">
+          <div class="kw-cell"><b>适合谁：</b>希望按节奏看完一部影片的观众、需要稳定分发渠道的原创短片作者、寻找品牌内容合作的机构。</div>
+          <div class="kw-cell"><b>不适合谁：</b>只想无限刷短视频、对版权与审核流程缺乏耐心的用户，可能会觉得这里节奏偏慢。</div>
+          <div class="kw-cell"><b>画质与字幕：</b>主推 1080P 与部分 4K 修复片源，中文字幕由官方校对，支持简繁切换与字幕大小调整。</div>
+          <div class="kw-cell"><b>关于准点：</b>所有场次以官方公布时刻为准，临时调整会提前在公告条与站内信同步，避免观众空等。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 专题企划 -->
+  <section class="section" id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">专题企划</span>
+          <h2 id="topicsTitle">准点影院专题企划：三条长期更新的内容线索</h2>
+          <p>专题由官方编辑部主导，创作者共同参与，每条线索持续更新，均可回溯往期内容。</p>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <article class="topic">
+          <span class="status"><i></i>更新中 · 第 3 期已上线</span>
+          <h3>城市午夜场</h3>
+          <p class="muted" style="font-size:13.4px;margin:0">走进不同城市的午夜影院，记录散场后的街道、便利店与出租车，关注人与城市的时间关系。</p>
+          <ul>
+            <li><span>01</span>上海：最后一场散场后的便利店热食</li>
+            <li><span>02</span>成都：老影院二楼的胶片味与茶香</li>
+            <li><span>03</span>哈尔滨：零下二十度的排队十五分钟</li>
+          </ul>
+        </article>
+        <article class="topic talk">
+          <span class="status"><i></i>更新中 · 每月 1 期</span>
+          <h3>幕后五分钟</h3>
+          <p class="muted" style="font-size:13.4px;margin:0">每期用五分钟讲清一支短片的制作现场，从勘景、收音到后期，突出实用技巧与真实取舍。</p>
+          <ul>
+            <li><span>01</span>手持镜头如何稳住：三种低成本方案</li>
+            <li><span>02</span>室内自然光拍摄的时间窗选择</li>
+            <li><span>03</span>后期声音分层：环境、动作与留白</li>
+          </ul>
+        </article>
+        <article class="topic">
+          <span class="status"><i></i>更新中 · 双周更新</span>
+          <h3>客厅放映厅</h3>
+          <p class="muted" style="font-size:13.4px;margin:0">面向家庭观影场景的实用专题，涵盖设备选择、家居布置与亲子片单，兼顾品质与预算。</p>
+          <ul>
+            <li><span>01</span>三米距离该选多大屏幕？一张对照表</li>
+            <li><span>02</span>小户型隔音改造：预算两千的方案</li>
+            <li><span>03</span>亲子片单：适合一起看的十部短片</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 视频条目列表 -->
+  <section class="section" id="videoList" aria-labelledby="videoTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">热门视频流</span>
+          <h2 id="videoTitle">准点影院热门视频：文字条目速览，找到你的下一支片</h2>
+          <p>按播放与收藏综合排序，涵盖经验分享、在地文化、科技前沿与情感故事等方向，保持社区活力与多元视角。</p>
+        </div>
+      </div>
+      <div class="vlist">
+        <div class="vrow">
+          <span class="idx">01</span>
+          <div>
+            <h4>一个人拍出电影感的十个固定机位</h4>
+            <div class="sub"><span class="tag">教程干货</span><span>创作者：格栅</span><span>28.4万播放</span><span>收藏 1.9万</span></div>
+          </div>
+          <div class="ops">
+            <button class="op-btn" data-like>👍 <span>1.6万</span></button>
+            <button class="op-btn" data-save>♡</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <span class="idx">02</span>
+          <div>
+            <h4>在小城开一家只放老片的放映厅，第 400 天</h4>
+            <div class="sub"><span class="tag">在地文化</span><span>创作者：南门放映</span><span>21.7万播放</span><span>评论 1,204</span></div>
+          </div>
+          <div class="ops">
+            <button class="op-btn" data-like>👍 <span>1.1万</span></button>
+            <button class="op-btn" data-save>♡</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <span class="idx">03</span>
+          <div>
+            <h4>用一台旧相机拍下的 2026 年秋天</h4>
+            <div class="sub"><span class="tag">治愈影像</span><span>创作者：林间信号</span><span>17.3万播放</span><span>收藏 8,900</span></div>
+          </div>
+          <div class="ops">
+            <button class="op-btn" data-like>👍 <span>9,320</span></button>
+            <button class="op-btn" data-save>♡</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <span class="idx">04</span>
+          <div>
+            <h4>家用投影色准实测：五款热门机型的真实差距</h4>
+            <div class="sub"><span class="tag">深度测评</span><span>创作者：像素研究所</span><span>15.9万播放</span><span>收藏 1.2万</span></div>
+          </div>
+          <div class="ops">
+            <button class="op-btn" data-like>👍 <span>7,640</span></button>
+            <button class="op-btn" data-save>♡</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <span class="idx">05</span>
+          <div>
+            <h4>访谈：他们为什么愿意在影院里待一整天</h4>
+            <div class="sub"><span class="tag">人物访谈</span><span>创作者：编辑部</span><span>9.8万播放</span><span>评论 486</span></div>
+          </div>
+          <div class="ops">
+            <button class="op-btn" data-like>👍 <span>5,120</span></button>
+            <button class="op-btn" data-save>♡</button>
+          </div>
+        </div>
+        <div class="vrow">
+          <span class="idx">06</span>
+          <div>
+            <h4>把阳台改成三平米观影角的完整攻略</h4>
+            <div class="sub"><span class="tag">家居收纳</span><span>创作者：慢慢改造</span><span>8.4万播放</span><span>收藏 6,700</span></div>
+          </div>
+          <div class="ops">
+            <button class="op-btn" data-like>👍 <span>4,480</span></button>
+            <button class="op-btn" data-save>♡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创作者矩阵 -->
+  <section class="section" id="creators" aria-labelledby="creatorsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">创作者矩阵</span>
+          <h2 id="creatorsTitle">准点影院创作者：五位长期深耕的原创作者</h2>
+          <p>他们分别来自纪录片、短片、测评与访谈方向，是准点影院内容生态中最稳定的一批合作者。</p>
+        </div>
+        <button class="btn ghost sm" data-open="authorModal" data-author="0">查看创作者档案</button>
+      </div>
+      <div class="author-grid" id="authorGrid">
+        <article class="author">
+          <div class="author-top">
+            <div class="avatar" style="background:linear-gradient(140deg,#ffcc4d,#ff8f5a)">夜</div>
+            <div><b>夜行灯</b><em>城市影像 · 纪录片</em></div>
+          </div>
+          <div class="field">擅长领域：城市探索 / 在地文化</div>
+          <p>常年背着相机在城市里走到凌晨，习惯用固定机位记录街道的变化。代表作品《城市午夜场》系列，强调真实而不打扰的拍摄方式。</p>
+          <div class="nums"><span>作品 <b>64</b></span><span>粉丝 <b>28.6万</b></span></div>
+          <button class="link-btn" data-open="authorModal" data-author="0">查看完整简介 →</button>
+        </article>
+        <article class="author">
+          <div class="author-top">
+            <div class="avatar" style="background:linear-gradient(140deg,#4dd0e1,#3f8cff)">格</div>
+            <div><b>格栅</b><em>教程与拍摄方法论</em></div>
+          </div>
+          <div class="field">擅长领域：教程干货 / 实用技巧</div>
+          <p>前广告摄影师，擅长把复杂的拍摄流程拆成可复制的步骤。视频节奏干净，喜欢用对照实验讲清原理，被观众称为「说明书型创作者」。</p>
+          <div class="nums"><span>作品 <b>112</b></span><span>粉丝 <b>41.2万</b></span></div>
+          <button class="link-btn" data-open="authorModal" data-author="1">查看完整简介 →</button>
+        </article>
+        <article class="author">
+          <div class="author-top">
+            <div class="avatar" style="background:linear-gradient(140deg,#a6e3a1,#5c9b6c)">像</div>
+            <div><b>像素研究所</b><em>设备与画质测评</em></div>
+          </div>
+          <div class="field">擅长领域：深度测评 / 科技前沿</div>
+          <p>由三位工程师组成的测评小组，坚持自购设备、公开测试环境与原始数据。内容偏理性，但对家庭观影场景的理解非常具体。</p>
+          <div class="nums"><span>作品 <b>87</b></span><span>粉丝 <b>36.9万</b></span></div>
+          <button class="link-btn" data-open="authorModal" data-author="2">查看完整简介 →</button>
+        </article>
+        <article class="author">
+          <div class="author-top">
+            <div class="avatar" style="background:linear-gradient(140deg,#ff9fb8,#c46bd1)">林</div>
+            <div><b>林间信号</b><em>治愈影像 · 日常记录</em></div>
+          </div>
+          <div class="field">擅长领域：治愈影像 / 情感故事</div>
+          <p>喜欢拍摄雨声、窗边和旧物，作品节奏缓慢但有力量。她认为日常记录的价值在于诚实，不追求剧情，只保留刚好被看见的瞬间。</p>
+          <div class="nums"><span>作品 <b>53</b></span><span>粉丝 <b>22.4万</b></span></div>
+          <button class="link-btn" data-open="authorModal" data-author="3">查看完整简介 →</button>
+        </article>
+        <article class="author">
+          <div class="author-top">
+            <div class="avatar" style="background:linear-gradient(140deg,#6bd1ff,#7a6bff)">南</div>
+            <div><b>南门放映</b><em>影院经营 · 品牌故事</em></div>
+          </div>
+          <div class="field">擅长领域：品牌故事 / 行业观察</div>
+          <p>小城放映厅的主理人，用视频记录经营日常与观众变化。内容朴实，常有具体数字与经营细节，是准点影院的长期合作创作者。</p>
+          <div class="nums"><span>作品 <b>39</b></span><span>粉丝 <b>15.8万</b></span></div>
+          <button class="link-btn" data-open="authorModal" data-author="4">查看完整简介 →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 口碑评价 -->
+  <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">影迷口碑</span>
+          <h2 id="reviewsTitle">准点影院用户评价：来自社区的六条真实短评</h2>
+          <p>评价来自放映场次结束后的短评区，涵盖体验、内容、画质与社区氛围等不同维度。</p>
+        </div>
+      </div>
+
+      <div class="score-summary">
+        <div>
+          <div class="big">4.9</div>
+          <div class="muted" style="font-size:12.5px">综合口碑评分 / 5.0</div>
+        </div>
+        <div class="bars" aria-hidden="true">
+          <div class="bar"><i style="width:92%"></i></div>
+          <div class="bar"><i style="width:84%"></i></div>
+          <div class="bar"><i style="width:71%"></i></div>
+        </div>
+        <div class="muted" style="font-size:12.5px;max-width:230px">基于 24,318 条有效短评统计，画质与片源清晰度好评占比最高。</div>
+      </div>
+
+      <div class="comment-grid">
+        <article class="cmt highlight">
+          <div class="who">
+            <div class="avatar" style="background:#ffcc4d">阿</div>
+            <div><b>阿朴不熬夜</b><em>放映手记 · 参与 36 场</em></div>
+          </div>
+          <div class="rating">★★★★★</div>
+          <p>准点开场的设定对我这种拖延症很有效，预约完就不纠结看什么了。纪录片片源比预期多，字幕校对也仔细，很少见到错别字。</p>
+        </article>
+        <article class="cmt">
+          <div class="who">
+            <div class="avatar" style="background:#4dd0e1">老</div>
+            <div><b>老周看片</b><em>长评作者 · 参与 12 场</em></div>
+          </div>
+          <div class="rating">★★★★☆</div>
+          <p>页面信息密度高，片单里连片长和适龄提示都写了，选片省事。唯一想提的是手机端列表滚动时希望能有更明显的当前场次标记。</p>
+        </article>
+        <article class="cmt">
+          <div class="who">
+            <div class="avatar" style="background:#a6e3a1">小</div>
+            <div><b>小满的客厅</b><em>家庭观影用户</em></div>
+          </div>
+          <div class="rating">★★★★★</div>
+          <p>跟着客厅放映厅专题改造了家里的观影角，预算控制得很好。亲子片单很实用，孩子第一次完整看完一部短片，值得记录。</p>
+        </article>
+        <article class="cmt">
+          <div class="who">
+            <div class="avatar" style="background:#ff9fb8">一</div>
+            <div><b>一帧半</b><em>创作者 · 上传 8 部作品</em></div>
+          </div>
+          <div class="rating">★★★★★</div>
+          <p>作为上传者，最看重的是封面和字幕支持，这两点准点影院给得很到位。审核会给出具体修改意见，不是一句模板打发。</p>
+        </article>
+        <article class="cmt">
+          <div class="who">
+            <div class="avatar" style="background:#6bd1ff">北</div>
+            <div><b>北窗听雨</b><em>社区活跃用户</em></div>
+          </div>
+          <div class="rating">★★★★☆</div>
+          <p>评论区的讨论质量确实比一般平台高，长评里经常能看到具体的镜头分析。希望以后能按城市筛选线下放映会。</p>
+        </article>
+        <article class="cmt">
+          <div class="who">
+            <div class="avatar" style="background:#f5a623">橙</div>
+            <div><b>橙皮汽水</b><em>新人创作者</em></div>
+          </div>
+          <div class="rating">★★★★★</div>
+          <p>投稿流程比想象中顺，素材授权声明写得清楚。第一次上传就收到了字幕校对建议，对新手很友好，会继续在这里发布作品。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 企业动态 / 合作 / FAQ -->
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">企业动态</span>
+          <h2 id="newsTitle">准点影院官方发布与更新日志</h2>
+          <p>记录品牌运营、内容更新与社区活动的公开信息，便于用户与合作伙伴了解最新进展。</p>
+        </div>
+      </div>
+
+      <div class="aux-grid">
+        <div class="panel" id="faq">
+          <h3 style="margin-bottom:6px">常见问题</h3>
+          <p class="muted" style="font-size:13px;margin-bottom:10px">关于准点影院官方网站的使用与投稿说明。</p>
+          <details class="faq" open>
+            <summary>准点影院的放映时间会临时调整吗？</summary>
+            <p>会。临时调整通常来自片源修复或版权方要求，平台会提前在公告条与站内信同步，并在原场次页面标注替代方案，观众可选择顺延或退款。</p>
+          </details>
+          <details class="faq">
+            <summary>放映结束后还能重看吗？</summary>
+            <p>可以。预约场次结束后 72 小时内支持重看，会员用户可下载离线版本，用于通勤或旅行场景。</p>
+          </details>
+          <details class="faq">
+            <summary>如何上传自己的原创短片？</summary>
+            <p>点击页面右上角「投稿」按钮，填写作品信息与素材授权声明，提交后由内容团队审核，通常在 3 个工作日内给出结果与修改建议。</p>
+          </details>
+          <details class="faq">
+            <summary>画质与字幕有哪些选择？</summary>
+            <p>主推 1080P，部分修复片源支持 4K。中文字幕由官方校对，支持简繁切换与字号调整，部分外语片提供双语字幕。</p>
+          </details>
+          <details class="faq">
+            <summary>线下放映会如何报名？</summary>
+            <p>在活动页填写报名信息，名额有限，入选后会收到电子入场凭证与片单资料包，现场凭凭证入场。</p>
+          </details>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:6px">近期动态</h3>
+          <p class="muted" style="font-size:13px;margin-bottom:6px">持续运营中的公开信息。</p>
+          <div class="news-item"><time>2026-11-28</time><p>冬季片单上线，38 部高清正版影片开启限时放映，包含 6 部修复版本。</p></div>
+          <div class="news-item"><time>2026-11-20</time><p>首届准点短片挑战赛开启报名，主题为「开场前十分钟」，报名截止 12 月 20 日。</p></div>
+          <div class="news-item"><time>2026-11-12</time><p>观影日历工具更新，新增自定义影厅提醒与片尾彩蛋标记功能。</p></div>
+          <div class="news-item"><time>2026-10-30</time><p>与三家独立书店达成内容合作，共同推出城市阅读与观影联动企划。</p></div>
+          <div class="news-item"><time>2026-10-18</time><p>社区创作者扶持计划第三期名单公布，12 位作者获得首页推荐与后期支持。</p></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:6px">合作品牌</h3>
+          <p class="muted" style="font-size:13px;margin-bottom:12px">我们与不同领域的伙伴共同推动内容品质与社区成长。</p>
+          <div class="partners">
+            <div class="partner">光影器材<small>显示设备合作</small></div>
+            <div class="partner">城市书房<small>线下空间合作</small></div>
+            <div class="partner">声学实验室<small>音轨校准合作</small></div>
+            <div class="partner">胶片修复社<small>片源修复合作</small></div>
+            <div class="partner">青年影像展<small>展映合作</small></div>
+            <div class="partner">邻里咖啡<small>放映会场地</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 投稿 CTA -->
+  <section class="section" aria-labelledby="ctaTitle" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h3 id="ctaTitle">把你的原创作品，放进准点影院的下一场放映</h3>
+          <p>准点影院官方网站长期开放投稿入口，支持原创短片、纪录片、教程与城市影像。入选作品将获得首页位置、字幕校对与封面设计支持，并进入社区创作者成长计划。</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" data-open="submitModal">立即投稿</button>
+          <button class="btn ghost" data-share>分享本页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top" style="margin-bottom:12px">
+          <span class="mark" aria-hidden="true">▶</span>
+          <span>准点影院<small>ONTIME CINEMA</small></span>
+        </a>
+        <p>准点影院官方网站，专注高清正版影视与原创短片内容的持续运营，为创作者与企业搭建值得信赖的内容生态。坚持用户至上、匠心选片，让每一次准点开场都有温度。</p>
+      </div>
+      <div>
+        <h4>内容</h4>
+        <a href="#focus">焦点放映</a>
+        <a href="#videoList">热门视频</a>
+        <a href="#topics">专题企划</a>
+        <a href="#creators">创作者矩阵</a>
+      </div>
+      <div>
+        <h4>社区</h4>
+        <a href="#reviews">影迷口碑</a>
+        <a href="#news">企业动态</a>
+        <a href="#faq">帮助中心</a>
+        <a href="#" data-open="submitModal">投稿入口</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="#about">品牌解析</a>
+        <a href="#" data-open="reportModal">意见反馈</a>
+        <a href="#" data-share>分享本页</a>
+        <a href="#top">回到顶部</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 准点影院 版权所有 · 持续运营中</span>
+      <span>官方网站 · 正版授权 · 高清呈现 · 备案号：影备 2026-0417 号</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿弹窗 -->
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <button class="close" data-close aria-label="关闭">×</button>
+    <h3 id="submitTitle">投稿到准点影院</h3>
+    <p class="muted" style="font-size:13.4px">填写作品基本信息，内容团队将在 3 个工作日内反馈审核结果。</p>
+    <label for="sName">作品名称</label>
+    <input id="sName" placeholder="例如：城市午夜场·第 4 期">
+    <label for="sType">作品类型</label>
+    <select id="sType">
+      <option>原创短片</option>
+      <option>纪录影像</option>
+      <option>教程与经验</option>
+      <option>城市探索</option>
+      <option>治愈日常</option>
+    </select>
+    <label for="sDesc">作品简介</label>
+    <textarea id="sDesc" rows="3" placeholder="简单说明拍摄背景与素材来源"></textarea>
+    <label for="sContact">联系方式</label>
+    <input id="sContact" placeholder="邮箱或常用社交账号">
+    <button class="btn primary" id="submitSend" style="width:100%;justify-content:center">提交审核</button>
+  </div>
+</div>
+
+<!-- 作者弹窗 -->
+<div class="modal-mask" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorModalTitle">
+  <div class="modal">
+    <button class="close" data-close aria-label="关闭">×</button>
+    <h3 id="authorModalTitle">创作者档案</h3>
+    <p class="muted" id="authorModalBody" style="font-size:13.8px"></p>
+    <button class="btn primary" data-close style="width:100%;justify-content:center">知道了</button>
+  </div>
+</div>
+
+<!-- 反馈弹窗 -->
+<div class="modal-mask" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <button class="close" data-close aria-label="关闭">×</button>
+    <h3 id="reportTitle">意见反馈</h3>
+    <p class="muted" style="font-size:13.4px">你的反馈会进入准点影院产品与内容团队的周度review。</p>
+    <label for="rType">反馈类型</label>
+    <select id="rType">
+      <option>播放体验问题</option>
+      <option>内容与版权问题</option>
+      <option>社区与评论建议</option>
+      <option>功能建议</option>
+    </select>
+    <label for="rText">具体描述</label>
+    <textarea id="rText" rows="4" placeholder="请尽量描述清楚发生场景"></textarea>
+    <button class="btn primary" id="reportSend" style="width:100%;justify-content:center">提交反馈</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  if (burger && nav) {
+    burger.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索反馈 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var searchFeedback = document.getElementById('searchFeedback');
+  var presetTopics = ['午夜场','调色','投影','剪辑','放映会','短片','城市','片单'];
+  if (searchForm) {
+    searchForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = (searchInput.value || '').trim();
+      if (!searchFeedback) return;
+      if (!v) {
+        searchFeedback.style.display = 'block';
+        searchFeedback.textContent = '请输入影片、导演或专题关键词再搜索。';
+        return;
+      }
+      var hit = presetTopics.filter(function(t){ return v.indexOf(t) > -1 || t.indexOf(v) > -1; });
+      searchFeedback.style.display = 'block';
+      if (hit.length) {
+        searchFeedback.textContent = '已匹配到与「' + v + '」相关的专题：' + hit.join('、') + '，可在专题企划与热门视频区查看。';
+      } else {
+        searchFeedback.textContent = '暂未找到「' + v + '」的直接结果，已为你记录该搜索词，编辑部会参考排片。';
+      }
+    });
+  }
+
+  /* 点赞 / 收藏 */
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('[data-like]');
+    if (like) {
+      var span = like.querySelector('span');
+      var num = parseFloat((span ? span.textContent : '0').replace(/[^0-9.]/g,'')) || 0;
+      var isLiked = like.classList.toggle('liked');
+      if (/万/.test(span ? span.textContent : '')) {
+        span.textContent = (isLiked ? (num + 0.1) : Math.max(0, num - 0.1)).toFixed(1) + '万';
+      } else {
+        span.textContent = String(Math.max(0, Math.round(num + (isLiked ? 1 : -1))));
+      }
+      toast(isLiked ? '已点赞，感谢支持原创内容' : '已取消点赞');
+      return;
+    }
+    var save = e.target.closest('[data-save]');
+    if (save) {
+      var on = save.classList.toggle('saved');
+      save.textContent = on ? '♥ 已收藏' : '♡ 收藏';
+      toast(on ? '已收藏到我的片单' : '已从片单移除');
+      return;
+    }
+    var share = e.target.closest('[data-share]');
+    if (share) {
+      var url = 'https://ontimecinema.example/share';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){
+          toast('分享链接已复制，可粘贴到微信或微博');
+        }).catch(function(){
+          toast('分享链接：' + url);
+        });
+      } else {
+        toast('分享链接：' + url);
+      }
+      return;
+    }
+    var cmt = e.target.closest('[data-comment]');
+    if (cmt) {
+      toast('评论区已展开，可查看本场放映的 862 条讨论');
+      var rev = document.getElementById('reviews');
+      if (rev) rev.scrollIntoView({behavior:'smooth'});
+      return;
+    }
+  });
+
+  /* 弹窗 */
+  var maskList = Array.prototype.slice.call(document.querySelectorAll('.modal-mask'));
+  function closeAllModals(){
+    maskList.forEach(function(m){ m.classList.remove('open'); });
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('click', function(e){
+    var openBtn = e.target.closest('[data-open]');
+    if (openBtn) {
+      e.preventDefault();
+      var id = openBtn.getAttribute('data-open');
+      var m = document.getElementById(id);
+      if (m) {
+        if (id === 'authorModal') {
+          var idx = parseInt(openBtn.getAttribute('data-author') || '0', 10);
+          var profiles = [
+            '夜行灯，城市影像创作者，长期拍摄午夜影院与街道题材，代表作《城市午夜场》系列。作品以固定机位与自然声为主，强调不打扰的纪录方式，累计上传 64 部作品，粉丝 28.6 万。',
+            '格栅，前广告摄影师，擅长把拍摄流程拆解成可复制步骤。视频以对照实验与参数说明见长，累计上传 112 部教程，粉丝 41.2 万，是准点影院教程品类最稳定的作者之一。',
+            '像素研究所，由三位工程师组成的测评小组，坚持自购设备与公开测试环境，累计发布 87 部测评，粉丝 36.9 万，对家庭观影场景有详细实测数据。',
+            '林间信号，治愈影像创作者，擅长雨声、窗边与旧物题材，累计上传 53 部作品，粉丝 22.4 万，作品风格克制，强调日常记录的真实感。',
+            '南门放映，小城放映厅主理人，用视频记录经营日常与观众变化，累计上传 39 部作品，粉丝 15.8 万，内容包含具体经营数字与行业观察。'
+          ];
+          var body = document.getElementById('authorModalBody');
+          if (body) body.textContent = profiles[idx] || profiles[0];
+        }
+        m.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      return;
+    }
+    if (e.target.closest('[data-close]') || e.target.classList.contains('modal-mask')) {
+      closeAllModals();
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeAllModals();
+  });
+
+  /* 投稿与反馈提交 */
+  var submitSend = document.getElementById('submitSend');
+  if (submitSend) {
+    submitSend.addEventListener('click', function(){
+      var n = (document.getElementById('sName').value || '').trim();
+      var c = (document.getElementById('sContact').value || '').trim();
+      if (!n || !c) {
+        toast('请填写作品名称与联系方式');
+        return;
+      }
+      closeAllModals();
+      toast('投稿已提交，内容团队将在 3 个工作日内反馈');
+      document.getElementById('sName').value = '';
+      document.getElementById('sDesc').value = '';
+      document.getElementById('sContact').value = '';
+    });
+  }
+  var reportSend = document.getElementById('reportSend');
+  if (reportSend) {
+    reportSend.addEventListener('click', function(){
+      var t = (document.getElementById('rText').value || '').trim();
+      if (!t) {
+        toast('请补充具体描述后再提交');
+        return;
+      }
+      closeAllModals();
+      toast('反馈已收到，感谢你帮助准点影院变得更好');
+      document.getElementById('rText').value = '';
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 600) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  if (toTop) {
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+})();
+</script>
+</body>
+          </html>
